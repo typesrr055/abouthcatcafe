@@ -316,6 +316,8 @@
     .cat-name-row { display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.4rem; }
     .cat-pinyin { font-size:1.4rem; font-weight:700; color:var(--espresso); }
     .cat-hanzi { font-size:0.9rem; color:var(--caramel); font-weight:500; }
+    .cat-name-row.zh-name .cat-hanzi { order:1; font-size:1.4rem; font-weight:700; color:var(--espresso); }
+    .cat-name-row.zh-name .cat-pinyin { order:2; font-size:0.9rem; font-weight:500; color:var(--caramel); }
     .cat-meta { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.8rem; }
     .cat-tag { font-size:0.72rem; font-weight:600; padding:0.15rem 0.6rem; border-radius:8px; }
     .tag-female   { background:#FFE4F0; color:#C2185B; }
@@ -720,21 +722,21 @@ const CATS = [
       greeting:'🌟 點點永遠在我們心中...',
     },
     en:{
-      hanzi:'（點點）', date:'Joined 2022/10/09', extraTag:'Angel', feature:'Most beautiful calico',
+      hanzi:'', date:'Joined 2022/10/09', extraTag:'Angel', feature:'Most beautiful calico',
       traits:['💕 Gentle','🍪 Foodie','🌸 Affectionate','🏔️ Loves the view'],
       desc:'The very first baby of About H. She adored HAO and was adorably clumsy.<br/><strong>She passed away from heart disease</strong> and became our forever little angel 💙<br/>You can find her beautiful portrait on our wall.',
       notes:'📌 Though she\'s no longer with us, Diǎndiǎn is the soul of our café.<br/>Say hello to her on the wall — she\'s always watching over us 🌟',
       greeting:'🌟 Diǎndiǎn — forever in our hearts...',
     },
     ko:{
-      hanzi:'（點點）', date:'입사 2022/10/09', extraTag:'천사', feature:'가장 아름다운 삼색 고양이',
+      hanzi:'', date:'입사 2022/10/09', extraTag:'천사', feature:'가장 아름다운 삼색 고양이',
       traits:['💕 온순함','🍪 먹보','🌸 애교쟁이','🏔️ 경치 감상 좋아함'],
       desc:'About H의 첫 번째 아기 고양이. HAO를 가장 좋아했고, 약간 엉뚱해서 너무 귀여웠어요.<br/><strong>심장병으로 무지개다리를 건넜습니다</strong>. 우리의 영원한 작은 천사 💙<br/>벽에서 아름다운 Diǎndiǎn의 사진을 볼 수 있어요.',
       notes:'📌 비록 곁에 없지만 Diǎndiǎn은 우리 카페의 영혼입니다.<br/>벽에서 가장 아름다운 모습으로 항상 함께하고 있어요 🌟',
       greeting:'🌟 Diǎndiǎn은 영원히 우리 마음속에...',
     },
     ja:{
-      hanzi:'（點點）', date:'就職 2022/10/09', extraTag:'天使', feature:'最も美しい三毛猫',
+      hanzi:'', date:'就職 2022/10/09', extraTag:'天使', feature:'最も美しい三毛猫',
       traits:['💕 おとなしい','🍪 食いしん坊','🌸 甘えん坊','🏔️ 景色を眺めるのが好き'],
       desc:'About H 最初の子。HAO が大好きで、ちょっとおっちょこちょいなのがとてもかわいかったです。<br/><strong>心臓病でお空へ旅立ちました</strong>。永遠に私たちの小さな天使 💙<br/>壁に飾られた美しい Diǎndiǎn の写真をご覧ください。',
       notes:'📌 もういませんが、Diǎndiǎn はこのカフェの魂です。<br/>壁で一番美しい姿を見ることができます。ぜひご挨拶してください 🌟',
@@ -1291,7 +1293,7 @@ function renderCats() {
         ${badge}
       </div>
       <div class="cat-body">
-        <div class="cat-name-row">
+        <div class="cat-name-row${currentLang==='zh'&&t.hanzi?' zh-name':''}">
           <span class="cat-pinyin">${cat.pinyin}</span>
           ${hanziSpan}
         </div>
