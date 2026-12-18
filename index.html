@@ -22,6 +22,8 @@
       --pink:    #F8D7DA;
       --gold:    #E8C547;
       --angel:   #B8D4FF;
+      --terra:   #C0765A;   /* 赤陶：小點綴 */
+      --sage:    #8FA88B;   /* 鼠尾草綠：小點綴 */
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -83,7 +85,7 @@
     .hero {
       min-height: 100vh; display:flex; flex-direction:column;
       align-items:center; justify-content:center; text-align:center;
-      padding: 6rem 2rem 4rem;
+      padding: 0 0 5rem; justify-content:flex-start;
       /* 將原本最後的 #fff8f0 替換成 #FFFFFF */
       background: linear-gradient(160deg, var(--warm) 0%, var(--cream) 60%, #FFFFFF 100%);
       position: relative; overflow: hidden;
@@ -93,6 +95,16 @@
       background: radial-gradient(circle, rgba(212,149,106,0.12) 0%, transparent 70%);
       top:-100px; right:-100px;
     }
+    .hero-banner {
+      width:100%; height:min(46vh,420px); margin-top:56px; position:relative;
+      /* 把橫幅照片存成 hero.jpg 放在同一層就會自動套用；沒有時先用大頭的照片 */
+      background: url('hero.jpg') center/cover no-repeat, url('datou.jpg') center 35%/cover no-repeat, var(--blush);
+    }
+    .hero-banner::after {
+      content:''; position:absolute; left:0; right:0; bottom:0; height:35%;
+      background:linear-gradient(to bottom, transparent, var(--cream));
+    }
+    .hero-content { display:flex; flex-direction:column; align-items:center; padding:1.5rem 2rem 0; position:relative; z-index:1; }
     .hero-emoji {
       font-size: 5rem; animation: bounce 2s ease-in-out infinite;
       cursor:pointer; user-select:none;
@@ -112,7 +124,7 @@
     .hero-badge {
       display:inline-flex; align-items:center; gap:0.5rem;
       background:var(--blush); color:var(--espresso); border-radius:30px;
-      padding:0.4rem 1.2rem; font-size:0.85rem; font-weight:500; margin-top:1.2rem;
+      padding:0.4rem 1.2rem; font-size:0.85rem; font-weight:500; margin-top:1.2rem; border:1.5px solid var(--sage);
     }
     .scroll-hint {
       position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
@@ -120,7 +132,7 @@
       color:var(--caramel); font-size:0.8rem; animation:bob 1.5s ease-in-out infinite;
       text-decoration:none; cursor:pointer; padding:0.5rem 1rem;
     }
-    .scroll-hint:hover { color:var(--mocha); }
+    .scroll-hint:hover { color:var(--terra); }
     @keyframes bob {
       0%,100%{transform:translateX(-50%) translateY(0)}
       50%{transform:translateX(-50%) translateY(6px)}
@@ -204,10 +216,22 @@
       font-weight:500; cursor:pointer; transition:all 0.22s; font-family:inherit;
     }
     .filter-btn:hover, .filter-btn.active { background:var(--caramel); border-color:var(--caramel); color:#fff; }
+    .cats-wrap { position:relative; max-width:1240px; margin:0 auto; }
     .cats-grid {
-      display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-      gap:1.8rem; max-width:1200px; margin:0 auto;
+      display:flex; gap:1.4rem; align-items:flex-start;
+      overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 0.5rem;
+      padding:1rem 0.5rem 2rem; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
     }
+    .cats-grid > .cat-card { flex:0 0 min(320px,82vw); scroll-snap-align:start; }
+    .car-btn {
+      position:absolute; top:90px; z-index:6; width:44px; height:44px; border-radius:50%;
+      border:none; background:#fff; color:var(--mocha); font-size:1.3rem; cursor:pointer;
+      box-shadow:0 4px 16px rgba(0,0,0,0.15); transition:all 0.2s;
+    }
+    .car-btn:hover { background:var(--terra); color:#fff; }
+    .car-prev { left:-18px; } .car-next { right:-18px; }
+    @media (max-width:1300px) { .car-prev { left:4px; } .car-next { right:4px; } }
+    @media (max-width:700px) { .car-btn { display:none; } }
     .cat-card {
       background:#fff; border-radius:24px; overflow:hidden;
       box-shadow:0 4px 20px rgba(139,94,60,0.09);
@@ -226,6 +250,15 @@
       position:relative; height:180px; overflow:hidden;
       background:linear-gradient(135deg,var(--warm),var(--blush));
     }
+    .cat-photos {
+      position:absolute; inset:0; z-index:2; display:flex;
+      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    }
+    .cat-photos::-webkit-scrollbar { display:none; }
+    .cat-photos img { flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:center; }
+    .photo-dots { position:absolute; bottom:8px; left:0; right:0; z-index:3; display:flex; justify-content:center; gap:5px; pointer-events:none; }
+    .photo-dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.6); }
+    .photo-dots i.on { background:#fff; box-shadow:0 0 0 1px var(--terra); }
     .cat-real-photo {
       width:100%; height:100%; object-fit:cover;
       position:absolute; inset:0; z-index:2;
@@ -330,7 +363,6 @@
       nav { padding:0.6rem 1rem; flex-wrap:wrap; gap:0.5rem; }
       .nav-center { display:none; }
       .lang-btn { font-size:0.72rem; padding:0.18rem 0.5rem; }
-      .cats-grid { grid-template-columns:1fr; }
       .rules-grid { grid-template-columns:1fr; }
       .important-banner { flex-direction:column; text-align:center; }
     }
@@ -367,11 +399,14 @@
 
 <!-- Hero -->
 <section class="hero" id="home">
+  <div class="hero-banner" role="img" aria-label="About H"></div>
+  <div class="hero-content">
   <img src="logo.png" alt="About H Logo" style="max-width: 140px; margin-bottom: 20px;">
   
   <h1 id="hero-title">歡迎光臨 About H ☕</h1>
   <p id="hero-sub">在這裡您將與我們的毛孩們共度美好時光。<br/>麻煩先閱讀本手冊，讓大家都能開心相處！</p>
   <div class="hero-badge" id="hero-badge">🐾 請先閱讀本手冊，謝謝您的配合 🐾</div>
+  </div>
   <a class="scroll-hint" href="#rules" aria-label="scroll down"><span id="scroll-hint-text">往下滑</span><span>↓</span></a>
 </section>
 
@@ -411,7 +446,11 @@
     <div class="divider">🐱</div>
   </div>
   <div class="filter-bar visible" id="filter-bar"></div>
-  <div class="cats-grid" id="cats-grid"></div>
+  <div class="cats-wrap">
+    <button class="car-btn car-prev" onclick="carMove(-1)" aria-label="prev">‹</button>
+    <div class="cats-grid" id="cats-grid"></div>
+    <button class="car-btn car-next" onclick="carMove(1)" aria-label="next">›</button>
+  </div>
 </section>
 
 <!-- Footer -->
@@ -437,7 +476,7 @@ const UI = {
     rules_title:'📋 入店須知',
     rules_sub:'為了貓咪和所有客人的舒適，請遵守以下規定',
     cats_title:'🐾 認識我們的毛孩們',
-    cats_sub:'點擊卡片可以展開更多資訊，和牠們打個招呼吧！',
+    cats_sub:'左右滑動認識更多毛孩，點擊卡片可以展開更多資訊！',
     filter_all:'全部 🐾', filter_female:'女生 🎀', filter_male:'男生 💙',
     filter_friendly:'親人型 🥰', filter_caution:'需注意 ⚠️',
     angel_badge:'🌟 永遠的天使',
@@ -464,7 +503,7 @@ const UI = {
     rules_title:'📋 House Rules',
     rules_sub:'To keep our cats and guests happy, please follow these guidelines',
     cats_title:'🐾 Meet Our Cats',
-    cats_sub:'Tap a card to learn more and say hello!',
+    cats_sub:'Swipe to meet more cats — tap a card to learn more!',
     filter_all:'All 🐾', filter_female:'Girls 🎀', filter_male:'Boys 💙',
     filter_friendly:'People-Friendly 🥰', filter_caution:'Handle with Care ⚠️',
     angel_badge:'🌟 Our Forever Angel',
@@ -491,7 +530,7 @@ const UI = {
     rules_title:'📋 입장 안내',
     rules_sub:'고양이와 손님 모두의 편안함을 위해 규칙을 지켜주세요',
     cats_title:'🐾 우리 고양이들을 만나보세요',
-    cats_sub:'카드를 탭하면 더 많은 정보를 볼 수 있어요!',
+    cats_sub:'좌우로 넘겨 더 많은 아이들을 만나보세요. 카드를 탭하면 자세한 정보가 나와요!',
     filter_all:'전체 🐾', filter_female:'암컷 🎀', filter_male:'수컷 💙',
     filter_friendly:'친화적 🥰', filter_caution:'주의 필요 ⚠️',
     angel_badge:'🌟 영원한 천사',
@@ -518,7 +557,7 @@ const UI = {
     rules_title:'📋 ご入店案内',
     rules_sub:'猫たちとお客様が快適に過ごせるよう、ルールをお守りください',
     cats_title:'🐾 猫たちのご紹介',
-    cats_sub:'カードをタップして詳しい情報をご覧ください！',
+    cats_sub:'左右にスワイプして猫たちに会いに行こう。カードをタップすると詳細が見られます！',
     filter_all:'全員 🐾', filter_female:'女の子 🎀', filter_male:'男の子 💙',
     filter_friendly:'人懐っこい 🥰', filter_caution:'要注意 ⚠️',
     angel_badge:'🌟 永遠の天使',
@@ -1083,12 +1122,16 @@ function renderCats() {
     const angelBadge = isAngel ? `<span class="angel-badge">${u.angel_badge}</span>` : '';
     const hanziSpan = t.hanzi ? `<span class="cat-hanzi">${t.hanzi}</span>` : '';
     const traits = t.traits.map(tr => `<span class="trait-chip">${tr}</span>`).join('');
+    const photos = (cat.photos && cat.photos.length) ? cat.photos : [cat.id + '.jpg'];
+    const photoHtml = photos.map((f, i) => `<img src="./${f}" alt="${cat.pinyin} ${i+1}" loading="lazy">`).join('');
+    const dots = photos.length > 1 ? `<div class="photo-dots">${photos.map((_, i) => `<i${i===0?' class="on"':''}></i>`).join('')}</div>` : '';
     return `
     <div class="cat-card${isAngel?' angel-card':''} fade-in" data-gender="${cat.gender}" data-type="${cat.type}" data-id="${cat.id}" onclick="toggleCard(this)">
       ${angelBadge}
       <div class="cat-photo-wrap">
-        <img class="cat-real-photo" src="./${cat.id}.jpg" alt="${cat.pinyin}">
         <div class="cat-photo-placeholder">${cat.emoji}</div>
+        <div class="cat-photos" onscroll="updateDots(this)">${photoHtml}</div>
+        ${dots}
       </div>
       <div class="cat-body">
         <div class="cat-name-row">
@@ -1149,6 +1192,20 @@ function spawnHeart(el) {
   }
 }
 
+function updateDots(el) {
+  const dots = el.parentElement.querySelectorAll('.photo-dots i');
+  if (!dots.length) return;
+  const idx = Math.round(el.scrollLeft / el.clientWidth);
+  dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+}
+
+function carMove(dir) {
+  const g = document.getElementById('cats-grid');
+  const card = g.querySelector('.cat-card');
+  const step = (card ? card.offsetWidth : 320) + 22;
+  g.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
+}
+
 function filterCats(type, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -1160,6 +1217,7 @@ function filterCats(type, btn) {
     else if (type === 'caution') show = card.dataset.type === 'caution';
     card.style.display = show ? '' : 'none';
   });
+  document.getElementById('cats-grid').scrollTo({ left: 0 });
 }
 
 function showToast(msg) {
