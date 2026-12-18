@@ -676,7 +676,7 @@ const CATS = [
     },
   },
   {
-    id:'naijing', pinyin:'Nǎijīng', emoji:'🤍',
+    id:'naijing', photos:['naijing.jpg','奶精-01.jpg'], pinyin:'Nǎijīng', emoji:'🤍',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'奶精', date:'到職 2023/03/06', extraTag:'', feature:'背後有一戳白毛',
@@ -708,7 +708,7 @@ const CATS = [
     },
   },
   {
-    id:'erhao', pinyin:'Èr Hào', emoji:'💧',
+    id:'erhao', photos:['erhao.jpg','二號-01.jpg'], pinyin:'Èr Hào', emoji:'💧',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'二號', date:'到職 2023/03/06', extraTag:'', feature:'尾巴末端有個白點點',
@@ -740,7 +740,7 @@ const CATS = [
     },
   },
   {
-    id:'huahua', pinyin:'Huāhuā', emoji:'🌺',
+    id:'huahua', photos:['huahua.jpg','花花-01.jpg'], pinyin:'Huāhuā', emoji:'🌺',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'花花', date:'到職 2023/03/06', extraTag:'', feature:'臉上有個三八痣',
@@ -804,7 +804,7 @@ const CATS = [
     },
   },
   {
-    id:'tuochuang', pinyin:'Tuōchuāng', emoji:'👀',
+    id:'tuochuang', photos:['tuochuang.jpg','脫窗-01.jpg'], pinyin:'Tuōchuāng', emoji:'👀',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'脫窗', date:'生日 2018/04', extraTag:'', feature:'鬥雞眼白底虎斑',
@@ -836,7 +836,7 @@ const CATS = [
     },
   },
   {
-    id:'liangpie', pinyin:'Liǎngpiě', emoji:'🥛',
+    id:'liangpie', photos:['liangpie.jpg','兩撇-01.jpg'], pinyin:'Liǎngpiě', emoji:'🥛',
     gender:'male', type:'caution', angel:false, airtag:true,
     zh:{
       hanzi:'兩撇', date:'到職 2024/05/16', extraTag:'', feature:'小鬍子、黑尾巴白貓',
@@ -868,7 +868,7 @@ const CATS = [
     },
   },
   {
-    id:'cyber', pinyin:'Cyber', emoji:'🤍',
+    id:'cyber', photos:['cyber.jpg','Cyber-01.jpg'], pinyin:'Cyber', emoji:'🤍',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'Cyber', date:'到職 2025/02/17', extraTag:'', feature:'白色緬因貓（大毛球！）',
@@ -900,7 +900,7 @@ const CATS = [
     },
   },
   {
-    id:'shaosheng', pinyin:'Shāoshēng', emoji:'🐯',
+    id:'shaosheng', photos:['shaosheng.jpg','燒聲-01.jpg'], pinyin:'Shāoshēng', emoji:'🐯',
     gender:'male', type:'caution', angel:false, airtag:true,
     zh:{
       hanzi:'燒聲', date:'到職 2024/03/03', extraTag:'', feature:'虎斑貓（有 AirTag）',
@@ -932,7 +932,7 @@ const CATS = [
     },
   },
   {
-    id:'mantou', pinyin:'Mántou', emoji:'🍞',
+    id:'mantou', photos:['mantou.jpg','饅頭-01.jpg','饅頭-02.jpg'], pinyin:'Mántou', emoji:'🍞',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'饅頭', date:'到職 2025/07/11', extraTag:'', feature:'捲耳美短（大頭的媽媽）',
@@ -1123,7 +1123,7 @@ function renderCats() {
     const hanziSpan = t.hanzi ? `<span class="cat-hanzi">${t.hanzi}</span>` : '';
     const traits = t.traits.map(tr => `<span class="trait-chip">${tr}</span>`).join('');
     const photos = (cat.photos && cat.photos.length) ? cat.photos : [cat.id + '.jpg'];
-    const photoHtml = photos.map((f, i) => `<img src="./${f}" alt="${cat.pinyin} ${i+1}" loading="lazy">`).join('');
+    const photoHtml = photos.map((f, i) => `<img src="./${encodeURI(f)}" alt="${cat.pinyin} ${i+1}" loading="lazy">`).join('');
     const dots = photos.length > 1 ? `<div class="photo-dots">${photos.map((_, i) => `<i${i===0?' class="on"':''}></i>`).join('')}</div>` : '';
     return `
     <div class="cat-card${isAngel?' angel-card':''} fade-in" data-gender="${cat.gender}" data-type="${cat.type}" data-id="${cat.id}" onclick="toggleCard(this)">
