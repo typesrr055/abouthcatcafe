@@ -320,6 +320,7 @@
     .tag-male     { background:#E3F2FD; color:#1565C0; }
     .tag-date     { background:rgba(245,230,211,0.8); color:var(--mocha); }
     .tag-caution  { background:#FFF3E0; color:#E65100; }
+    .tag-sneaky   { background:#FDECEA; color:#C62828; }
     .tag-friendly { background:#E8F5E9; color:#2E7D32; }
     .tag-angel    { background:var(--angel); color:#1e40af; }
     .tag-airtag   { background:#E8EAF6; color:#283593; }
@@ -537,7 +538,7 @@ const UI = {
     filter_friendly:'親人型 🥰', filter_caution:'需注意 ⚠️',
     angel_badge:'🌟 永遠的天使',
     tag_female:'♀ 女生', tag_male:'♂ 男生',
-    tag_friendly:'親人型', tag_caution:'需留意',
+    tag_friendly:'親人型', tag_caution:'需留意', filter_sneaky:'偷吃小貓 🍽️', tag_sneaky:'🍽️ 偷吃小貓',
     tag_airtag:'📍 AirTag', tag_angel:'天使',
     label_feature:'特徵：',
     expand_more:'查看更多', expand_less:'收起',
@@ -564,7 +565,7 @@ const UI = {
     filter_friendly:'People-Friendly 🥰', filter_caution:'Handle with Care ⚠️',
     angel_badge:'🌟 Our Forever Angel',
     tag_female:'♀ Girl', tag_male:'♂ Boy',
-    tag_friendly:'Friendly', tag_caution:'Caution',
+    tag_friendly:'Friendly', tag_caution:'Caution', filter_sneaky:'Food Thieves 🍽️', tag_sneaky:'🍽️ Food Thief',
     tag_airtag:'📍 AirTag', tag_angel:'Angel',
     label_feature:'Feature: ',
     expand_more:'Read more', expand_less:'Show less',
@@ -591,7 +592,7 @@ const UI = {
     filter_friendly:'친화적 🥰', filter_caution:'주의 필요 ⚠️',
     angel_badge:'🌟 영원한 천사',
     tag_female:'♀ 암컷', tag_male:'♂ 수컷',
-    tag_friendly:'친화적', tag_caution:'주의',
+    tag_friendly:'친화적', tag_caution:'주의', filter_sneaky:'음식 도둑 🍽️', tag_sneaky:'🍽️ 음식 도둑',
     tag_airtag:'📍 AirTag', tag_angel:'천사',
     label_feature:'특징: ',
     expand_more:'더 보기', expand_less:'접기',
@@ -618,7 +619,7 @@ const UI = {
     filter_friendly:'人懐っこい 🥰', filter_caution:'要注意 ⚠️',
     angel_badge:'🌟 永遠の天使',
     tag_female:'♀ 女の子', tag_male:'♂ 男の子',
-    tag_friendly:'人懐っこい', tag_caution:'要注意',
+    tag_friendly:'人懐っこい', tag_caution:'要注意', filter_sneaky:'つまみ食い常習犯 🍽️', tag_sneaky:'🍽️ つまみ食い',
     tag_airtag:'📍 AirTag', tag_angel:'天使',
     label_feature:'特徴：',
     expand_more:'もっと見る', expand_less:'閉じる',
@@ -868,7 +869,7 @@ const CATS = [
   },
   {
     id:'tuochuang', photos:['脫窗-01.jpg','脫窗-02.jpg','脫窗-03.jpg'], pinyin:'Tuōchuāng', emoji:'👀',
-    gender:'female', type:'caution', angel:false, airtag:false,
+    gender:'female', type:'caution', angel:false, airtag:false, sneaky:true,
     zh:{
       hanzi:'脫窗', date:'生日 2018/04', extraTag:'', feature:'鬥雞眼白底虎斑',
       traits:['😰 膽小溫順','👁️ 鬥雞眼','🤔 視力不清'],
@@ -1028,7 +1029,7 @@ const CATS = [
   },
   {
     id:'datou', photos:['大頭-01.jpg','大頭-02.jpg'], pinyin:'Dàtóu', emoji:'🍙',
-    gender:'male', type:'friendly', angel:false, airtag:false,
+    gender:'male', type:'friendly', angel:false, airtag:false, sneaky:true,
     zh:{
       hanzi:'大頭', date:'生日 2025/09/10', extraTag:'', feature:'捲耳美短、腿超短（饅頭的兒子）',
       traits:['🎲 頑皮','💕 親人','🍪 貪吃','🦵 腿超短'],
@@ -1253,7 +1254,7 @@ function renderFilters() {
   const bar = document.getElementById('filter-bar');
   bar.innerHTML = [
     ['all', u.filter_all], ['female', u.filter_female], ['male', u.filter_male],
-    ['friendly', u.filter_friendly], ['caution', u.filter_caution]
+    ['friendly', u.filter_friendly], ['caution', u.filter_caution], ['sneaky', u.filter_sneaky]
   ].map(([key, label], i) =>
     `<button class="filter-btn${i===0?' active':''}" onclick="filterCats('${key}',this)">${label}</button>`
   ).join('');
@@ -1271,6 +1272,7 @@ function renderCats() {
     const typeTag = cat.type === 'friendly'
       ? `<span class="cat-tag tag-friendly">${u.tag_friendly}</span>`
       : `<span class="cat-tag tag-caution">${u.tag_caution}</span>`;
+    const sneakyTag = cat.sneaky ? `<span class="cat-tag tag-sneaky">${u.tag_sneaky}</span>` : '';
     const airtag = cat.airtag ? `<span class="cat-tag tag-airtag">${u.tag_airtag}</span>` : '';
     const angelTag = isAngel ? `<span class="cat-tag tag-angel">${u.tag_angel}</span>` : '';
     const angelBadge = isAngel ? `<span class="angel-badge">${u.angel_badge}</span>` : '';
@@ -1279,7 +1281,7 @@ function renderCats() {
     const photos = catPhotos(cat);
     const badge = photos.length > 1 ? `<span class="photo-count">${photos.length}</span>` : '';
     return `
-    <div class="cat-card${isAngel?' angel-card':''} fade-in" data-gender="${cat.gender}" data-type="${cat.type}" data-id="${cat.id}" onclick="toggleCard(this)">
+    <div class="cat-card${isAngel?' angel-card':''} fade-in" data-gender="${cat.gender}" data-type="${cat.type}" data-sneaky="${cat.sneaky?1:0}" data-id="${cat.id}" onclick="toggleCard(this)">
       ${angelBadge}
       <div class="cat-photo-wrap" onclick="event.stopPropagation();openLB('${cat.id}')">
         <div class="cat-photo-placeholder">${cat.emoji}</div>
@@ -1292,7 +1294,7 @@ function renderCats() {
           ${hanziSpan}
         </div>
         <div class="cat-meta">
-          ${genderTag}${angelTag}${typeTag}${airtag}
+          ${genderTag}${angelTag}${typeTag}${sneakyTag}${airtag}
           <span class="cat-tag tag-date">${t.date}</span>
         </div>
         <div class="cat-traits">${traits}</div>
@@ -1404,6 +1406,7 @@ function filterCats(type, btn) {
     else if (type === 'male') show = card.dataset.gender === 'male';
     else if (type === 'friendly') show = card.dataset.type === 'friendly';
     else if (type === 'caution') show = card.dataset.type === 'caution';
+    else if (type === 'sneaky') show = card.dataset.sneaky === '1';
     card.style.display = show ? '' : 'none';
   });
   document.getElementById('cats-grid').scrollTo({ left: 0 });
