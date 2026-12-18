@@ -118,7 +118,9 @@
       position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
       display:flex; flex-direction:column; align-items:center; gap:0.3rem;
       color:var(--caramel); font-size:0.8rem; animation:bob 1.5s ease-in-out infinite;
+      text-decoration:none; cursor:pointer; padding:0.5rem 1rem;
     }
+    .scroll-hint:hover { color:var(--mocha); }
     @keyframes bob {
       0%,100%{transform:translateX(-50%) translateY(0)}
       50%{transform:translateX(-50%) translateY(6px)}
@@ -177,6 +179,20 @@
     .important-banner strong { color:var(--blush); }
 
     /* ─── Cats ─── */
+    /* ─── Menu ─── */
+    #menu { padding: 5rem 2rem; background: #fff; }
+    .menu-soon {
+      max-width:520px; margin:0 auto; text-align:center; padding:2.5rem 1.5rem;
+      background:var(--warm); border:2px dashed var(--blush); border-radius:24px;
+      color:var(--caramel); font-size:1rem; line-height:1.9;
+    }
+    .menu-soon .big { font-size:3rem; display:block; margin-bottom:0.5rem; }
+    .menu-cat { max-width:760px; margin:0 auto 2.2rem; }
+    .menu-cat h3 { color:var(--mocha); font-size:1.3rem; margin-bottom:0.8rem; padding-bottom:0.4rem; border-bottom:2px solid var(--blush); }
+    .menu-item { display:flex; justify-content:space-between; gap:1rem; padding:0.6rem 0; border-bottom:1px dashed var(--blush); }
+    .menu-item .m-name { font-weight:600; color:var(--espresso); }
+    .menu-item .m-desc { font-size:0.82rem; color:var(--caramel); margin-top:0.15rem; }
+    .menu-item .m-price { font-weight:700; color:var(--mocha); white-space:nowrap; }
     #cats { padding: 5rem 2rem; background: var(--cream); }
     .filter-bar {
       display:flex; flex-wrap:wrap; justify-content:center;
@@ -335,6 +351,7 @@
   </div>
 <ul class="nav-center" id="nav-links">
   <li><a href="#rules" data-key="nav_rules">店規</a></li>
+  <li><a href="#menu" data-key="nav_menu">菜單</a></li>
   <li><a href="#cats" data-key="nav_cats">認識貓咪</a></li>
 </ul>
   <div class="lang-selector">
@@ -355,7 +372,7 @@
   <h1 id="hero-title">歡迎光臨 About H ☕</h1>
   <p id="hero-sub">在這裡您將與我們的毛孩們共度美好時光。<br/>麻煩先閱讀本手冊，讓大家都能開心相處！</p>
   <div class="hero-badge" id="hero-badge">🐾 請先閱讀本手冊，謝謝您的配合 🐾</div>
-  <div class="scroll-hint"><span id="scroll-hint-text">往下滑</span><span>↓</span></div>
+  <a class="scroll-hint" href="#rules" aria-label="scroll down"><span id="scroll-hint-text">往下滑</span><span>↓</span></a>
 </section>
 
 <!-- Rules -->
@@ -374,6 +391,16 @@
     請尊重我們的小動物們，謝謝 🙏
   </p>
 </div>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <div class="section-title visible">
+    <h2 id="menu-title">🍰 菜單</h2>
+    <p id="menu-sub">店內飲品與點心</p>
+    <div class="divider">☕</div>
+  </div>
+  <div id="menu-list"></div>
 </section>
 
 <!-- Cats -->
@@ -402,6 +429,7 @@
 const UI = {
   zh: {
     nav_rules:'店規', nav_cats:'認識貓咪',
+    nav_menu:'菜單', menu_title:'🍰 菜單', menu_sub:'店內飲品與點心', menu_soon:'菜單準備中，敬請期待 ☕',
     hero_title:'歡迎光臨 About H ☕',
     hero_sub:'在這裡您將與我們的毛孩們共度美好時光。\n麻煩先閱讀本手冊，讓大家都能開心相處！',
     hero_badge:'🐾 請先閱讀本手冊，謝謝您的配合 🐾',
@@ -428,6 +456,7 @@ const UI = {
   },
   en: {
     nav_rules:'House Rules', nav_cats:'Meet the Cats',
+    nav_menu:'Menu', menu_title:'🍰 Menu', menu_sub:'Drinks & treats at our café', menu_soon:'Our menu is coming soon ☕',
     hero_title:'Welcome to About H ☕',
     hero_sub:'Come spend a cozy moment with our furry friends.\nPlease read through this guide so everyone can have a great time!',
     hero_badge:'🐾 Please read our guide before you start — thank you! 🐾',
@@ -454,6 +483,7 @@ const UI = {
   },
   ko: {
     nav_rules:'입장 안내', nav_cats:'고양이 소개',
+    nav_menu:'메뉴', menu_title:'🍰 메뉴', menu_sub:'카페 음료와 디저트', menu_soon:'메뉴를 준비 중입니다 ☕',
     hero_title:'About H에 오신 것을 환영합니다 ☕',
     hero_sub:'소중한 고양이 친구들과 따뜻한 시간을 보내세요.\n모두가 즐거운 시간을 위해 안내문을 먼저 읽어주세요!',
     hero_badge:'🐾 입장 전 안내문을 읽어주세요, 감사합니다 🐾',
@@ -480,6 +510,7 @@ const UI = {
   },
   ja: {
     nav_rules:'ご入店案内', nav_cats:'猫たちの紹介',
+    nav_menu:'メニュー', menu_title:'🍰 メニュー', menu_sub:'ドリンクとスイーツ', menu_soon:'メニューは準備中です ☕',
     hero_title:'About H へようこそ ☕',
     hero_sub:'かわいい猫たちとのひとときをお楽しみください。\nお入店前に、ぜひこちらの案内をお読みください！',
     hero_badge:'🐾 ご入店前に案内をお読みください、よろしくお願いいたします 🐾',
@@ -932,6 +963,33 @@ const CATS = [
 ════════════════════════════════ */
 let currentLang = 'zh';
 
+/* ════════════════════════════════
+   MENU DATA — 有菜單後在這裡新增
+   格式：{ cat:{zh,en,ko,ja}, items:[ { name:{zh,en,ko,ja}, price:120, desc:{zh,en,ko,ja} } ] }
+   MENU 為空陣列時，頁面會顯示「菜單準備中」
+════════════════════════════════ */
+const MENU = [];
+
+function renderMenu() {
+  const box = document.getElementById('menu-list');
+  if (!box) return;
+  const u = UI[currentLang];
+  if (!MENU.length) {
+    box.innerHTML = `<div class="menu-soon"><span class="big">🍰</span>${u.menu_soon}</div>`;
+    return;
+  }
+  const pick = o => (o && (o[currentLang] || o.zh)) || '';
+  box.innerHTML = MENU.map(c => `
+    <div class="menu-cat">
+      <h3>${pick(c.cat)}</h3>
+      ${c.items.map(i => `
+        <div class="menu-item">
+          <div><div class="m-name">${pick(i.name)}</div>${i.desc ? `<div class="m-desc">${pick(i.desc)}</div>` : ''}</div>
+          <div class="m-price">${i.price != null ? 'NT$ ' + i.price : ''}</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
 function switchLang(lang) {
   currentLang = lang;
   // Font
@@ -955,6 +1013,8 @@ function switchLang(lang) {
   // Sections
   document.getElementById('rules-title').textContent = u.rules_title;
   document.getElementById('rules-sub').textContent = u.rules_sub;
+  document.getElementById('menu-title').textContent = u.menu_title;
+  document.getElementById('menu-sub').textContent = u.menu_sub;
   document.getElementById('cats-title').textContent = u.cats_title;
   document.getElementById('cats-sub').textContent = u.cats_sub;
   // Banner
@@ -965,6 +1025,7 @@ function switchLang(lang) {
   document.getElementById('footer-3').textContent = u.footer_3;
   // Re-render dynamic content
 renderRules();
+renderMenu();
 renderCats();
 renderFilters();
 
