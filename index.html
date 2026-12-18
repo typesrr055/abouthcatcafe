@@ -575,7 +575,7 @@ const UI = {
   },
   en: {
     nav_rules:'House Rules', nav_cats:'Meet the Cats',
-    nav_menu:'Menu', menu_title:'🍰 Menu', menu_sub:'Drinks & treats at our café', menu_soon:'Our menu is coming soon ☕', menu_open:'View full menu',menu_hot:'Hot', menu_ice:'Iced', menu_note:'Prices in NT$', menu_foot:'Dine-in Minimum: One Drink per Person · NT$20 OFF for Takeout · The mealtime is 90 mins',
+    nav_menu:'Menu', menu_title:'🍰 Menu', menu_sub:'Drinks & treats at our café', menu_soon:'Our menu is coming soon ☕', menu_open:'View full menu',menu_hot:'Hot', menu_ice:'Iced', menu_note:'Prices in NT$', menu_foot:'Dine-in Minimum: One Drink per Person · NT$20 OFF for Takeout · 90-minute dining limit',
     hero_title:'Welcome to About H',
     hero_sub:'Spend some lovely time with our furry friends here.\nPlease read through this guide first, so everyone can enjoy their time together!',
     hero_badge:'🐾 Please read our guide before you start — thank you! 🐾',
@@ -1100,10 +1100,10 @@ const MENU = (() => {
   const it=(name,o={})=>Object.assign({name},o);
   return [
     { cat:T('經典咖啡','Classic Coffee','클래식 커피','クラシックコーヒー'),
-      note:T('加一份濃縮 / 更換燕麥奶 +20','Extra shot / Change Oat milk +20','샷 추가 / 오트밀크 변경 +20','ショット追加・オーツミルク変更 +20'),
+      note:T('加一份濃縮 / 更換燕麥奶 +20','Extra shot / Swap to oat milk +20','샷 추가 / 오트밀크 변경 +20','ショット追加・オーツミルク変更 +20'),
       items:[
         it(T('美式','Americano','아메리카노','アメリカーノ'),{h:110,i:110}),
-        it(T('拿鐵','Latté','라떼','ラテ'),{h:140,i:140}),
+        it(T('拿鐵','Latte','라떼','ラテ'),{h:140,i:140}),
         it(T('卡布奇諾','Cappuccino','카푸치노','カプチーノ'),{h:120}),
         it(T('義式濃縮','Espresso','에스프레소','エスプレッソ'),{h:110}),
     ]},
@@ -1111,18 +1111,18 @@ const MENU = (() => {
       note:T('購買風味咖啡均附小餅乾乙片','Each Special Coffee comes with a biscuit','플레이버 커피에는 작은 쿠키 1개가 함께 제공됩니다','フレーバーコーヒーには小さなクッキーが1枚付きます'),
       items:[
         it(T('西西里','Espresso Romano','에스프레소 로마노','エスプレッソ・ロマーノ'),{i:150}),
-        it(T('香草拿鐵','Vanilla Latté','바닐라 라떼','バニララテ'),{h:170,i:170}),
-        it(T('榛果拿鐵','Hazelnut Latté','헤이즐넛 라떼','ヘーゼルナッツラテ'),{h:170,i:170}),
-        it(T('黑糖拿鐵','Brown Sugar Latté','흑당 라떼','黒糖ラテ'),{h:170,i:170}),
-        it(T('焦糖拿鐵','Caramel Latté','카라멜 라떼','キャラメルラテ'),{h:170,i:170}),
-        it(T('海鹽焦糖拿鐵','Sea Salt Caramel Latté','시솔트 카라멜 라떼','海塩キャラメルラテ'),{h:170,i:170}),
+        it(T('香草拿鐵','Vanilla Latte','바닐라 라떼','バニララテ'),{h:170,i:170}),
+        it(T('榛果拿鐵','Hazelnut Latte','헤이즐넛 라떼','ヘーゼルナッツラテ'),{h:170,i:170}),
+        it(T('黑糖拿鐵','Brown Sugar Latte','흑당 라떼','黒糖ラテ'),{h:170,i:170}),
+        it(T('焦糖拿鐵','Caramel Latte','카라멜 라떼','キャラメルラテ'),{h:170,i:170}),
+        it(T('海鹽焦糖拿鐵','Sea Salt Caramel Latte','시솔트 카라멜 라떼','海塩キャラメルラテ'),{h:170,i:170}),
         it(T('焦糖瑪奇朵','Caramel Macchiato','카라멜 마키아토','キャラメルマキアート'),{h:170,i:170}),
-        it(T('龍眼蜜拿鐵','Longan Honey Latté','용안꿀 라떼','龍眼はちみつラテ'),{h:170,i:170}),
+        it(T('龍眼蜜拿鐵','Longan Honey Latte','용안꿀 라떼','龍眼はちみつラテ'),{h:170,i:170}),
     ]},
     { cat:T('茶飲','Tea','차','ティー'),
       items:[
         it(T('紅茶','Black Tea','홍차','紅茶'),{h:90,i:90}),
-        it(T('紅茶拿鐵','Black Tea Latté','홍차 라떼','紅茶ラテ'),{h:110,i:110}),
+        it(T('紅茶拿鐵','Black Tea Latte','홍차 라떼','紅茶ラテ'),{h:110,i:110}),
         it(T('蕎麥茶','Buckwheat','메밀차','そば茶'),{h:90,i:90}),
         it(T('蕎麥冬瓜','Buckwheat White Gourd','메밀 동과차','そば茶 冬瓜'),{h:100,i:100}),
         it(T('蕎麥鮮奶','Buckwheat Milk','메밀 밀크티','そば茶ミルク'),{h:100,i:100}),
@@ -1147,10 +1147,10 @@ const MENU = (() => {
         it(T('抹茶千層','Matcha Mille Crepe Cake','말차 밀크레이프','抹茶ミルクレープ'),{price:250}),
         it(T('限定千層','Seasonal Mille Crepe Cake','한정 밀크레이프','限定ミルクレープ'),{}),
     ]},
-    { cat:T('巴斯克','Basque','바스크 치즈케이크','バスクチーズケーキ'),
+    { cat:T('巴斯克','Basque Cheesecake','바스크 치즈케이크','バスクチーズケーキ'),
       items:[
-        it(T('Luxe 香草巴斯克','Luxe Vanilla Basque Cake','Luxe 바닐라 바스크','Luxe バニラバスク'),{price:180}),
-        it(T('限定巴斯克','Seasonal Basque Cake','한정 바스크','限定バスク'),{}),
+        it(T('Luxe 香草巴斯克','Luxe Vanilla Basque Cheesecake','Luxe 바닐라 바스크','Luxe バニラバスク'),{price:180}),
+        it(T('限定巴斯克','Seasonal Basque Cheesecake','한정 바스크','限定バスク'),{}),
     ]},
     { cat:T('餅乾','Biscuit','쿠키','クッキー'),
       items:[
