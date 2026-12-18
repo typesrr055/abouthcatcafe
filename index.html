@@ -85,7 +85,7 @@
     .hero {
       min-height: 100vh; display:flex; flex-direction:column;
       align-items:center; justify-content:center; text-align:center;
-      padding: 0 0 5rem; justify-content:flex-start;
+      padding: 6rem 2rem 4rem;
       /* 將原本最後的 #fff8f0 替換成 #FFFFFF */
       background: linear-gradient(160deg, var(--warm) 0%, var(--cream) 60%, #FFFFFF 100%);
       position: relative; overflow: hidden;
@@ -95,16 +95,6 @@
       background: radial-gradient(circle, rgba(212,149,106,0.12) 0%, transparent 70%);
       top:-100px; right:-100px;
     }
-    .hero-banner {
-      width:100%; height:min(46vh,420px); margin-top:56px; position:relative;
-      /* 把橫幅照片存成 hero.jpg 放在同一層就會自動套用；沒有時先用大頭的照片 */
-      background: url('hero.jpg') center/cover no-repeat, url('datou.jpg') center 35%/cover no-repeat, var(--blush);
-    }
-    .hero-banner::after {
-      content:''; position:absolute; left:0; right:0; bottom:0; height:35%;
-      background:linear-gradient(to bottom, transparent, var(--cream));
-    }
-    .hero-content { display:flex; flex-direction:column; align-items:center; padding:1.5rem 2rem 0; position:relative; z-index:1; }
     .hero-emoji {
       font-size: 5rem; animation: bounce 2s ease-in-out infinite;
       cursor:pointer; user-select:none;
@@ -124,7 +114,7 @@
     .hero-badge {
       display:inline-flex; align-items:center; gap:0.5rem;
       background:var(--blush); color:var(--espresso); border-radius:30px;
-      padding:0.4rem 1.2rem; font-size:0.85rem; font-weight:500; margin-top:1.2rem; border:1.5px solid var(--sage);
+      padding:0.4rem 1.2rem; font-size:0.85rem; font-weight:500; margin-top:1.2rem;
     }
     .scroll-hint {
       position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
@@ -399,14 +389,11 @@
 
 <!-- Hero -->
 <section class="hero" id="home">
-  <div class="hero-banner" role="img" aria-label="About H"></div>
-  <div class="hero-content">
   <img src="logo.png" alt="About H Logo" style="max-width: 140px; margin-bottom: 20px;">
   
   <h1 id="hero-title">歡迎光臨 About H ☕</h1>
   <p id="hero-sub">在這裡您將與我們的毛孩們共度美好時光。<br/>麻煩先閱讀本手冊，讓大家都能開心相處！</p>
   <div class="hero-badge" id="hero-badge">🐾 請先閱讀本手冊，謝謝您的配合 🐾</div>
-  </div>
   <a class="scroll-hint" href="#rules" aria-label="scroll down"><span id="scroll-hint-text">往下滑</span><span>↓</span></a>
 </section>
 
