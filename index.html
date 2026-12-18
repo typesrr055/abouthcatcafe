@@ -181,6 +181,42 @@
     .important-banner strong { color:var(--blush); }
 
     /* ─── Cats ─── */
+
+    /* ─── Photo lightbox ─── */
+    .lb {
+      position:fixed; inset:0; z-index:1000; background:rgba(20,28,36,0.72); backdrop-filter:blur(4px);
+      display:flex; align-items:center; justify-content:center; padding:1rem;
+      opacity:0; pointer-events:none; transition:opacity 0.25s;
+    }
+    .lb.open { opacity:1; pointer-events:auto; }
+    .lb-box {
+      position:relative; width:min(720px,100%); background:#fff; border-radius:22px; overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,0.4);
+      transform:translateY(60px) scale(0.95); transition:transform 0.4s cubic-bezier(0.2,0.9,0.3,1.15);
+    }
+    .lb.open .lb-box { transform:none; }
+    .lb-stage { position:relative; }
+    .lb-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+    .lb-track::-webkit-scrollbar { display:none; }
+    .lb-slide { flex:0 0 100%; aspect-ratio:4/3; scroll-snap-align:center; background:var(--blush); }
+    .lb-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+    .lb-bar { display:flex; justify-content:space-between; align-items:center; padding:0.8rem 1.2rem; }
+    .lb-title { color:var(--mocha); font-weight:700; font-size:1.1rem; }
+    .lb-count { color:var(--caramel); font-size:0.9rem; font-weight:500; }
+    .lb-close {
+      position:absolute; top:10px; right:10px; z-index:4; width:36px; height:36px; border-radius:50%;
+      border:none; background:rgba(0,0,0,0.5); color:#fff; font-size:1.3rem; line-height:1; cursor:pointer;
+    }
+    .lb-arrow {
+      position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:44px; height:44px; border-radius:50%;
+      border:none; background:rgba(255,255,255,0.9); color:var(--mocha); font-size:1.4rem; cursor:pointer;
+      box-shadow:0 4px 14px rgba(0,0,0,0.2); transition:all 0.2s;
+    }
+    .lb-arrow:hover { background:var(--terra); color:#fff; }
+    .lb-prev { left:10px; } .lb-next { right:10px; }
+    .lb.single .lb-arrow, .lb.single .lb-count { display:none; }
+    @media (max-width:700px) { .lb-arrow { display:none; } }
+
     /* ─── Menu ─── */
     #menu { padding: 5rem 2rem; background: #fff; }
     .menu-soon {
@@ -240,19 +276,16 @@
       position:relative; height:180px; overflow:hidden;
       background:linear-gradient(135deg,var(--warm),var(--blush));
     }
-    .cat-photos {
-      position:absolute; inset:0; z-index:2; display:flex;
-      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    .cat-photo-wrap { cursor:zoom-in; }
+    .cat-photo-wrap:hover .cat-real-photo { transform:scale(1.05); }
+    .photo-count {
+      position:absolute; right:10px; bottom:10px; z-index:3; background:rgba(0,0,0,0.55); color:#fff;
+      font-size:0.75rem; font-weight:700; padding:0.15rem 0.6rem; border-radius:12px; pointer-events:none;
     }
-    .cat-photos::-webkit-scrollbar { display:none; }
-    .cat-photos img { flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:center; }
-    .photo-dots { position:absolute; bottom:8px; left:0; right:0; z-index:3; display:flex; justify-content:center; gap:5px; pointer-events:none; }
-    .photo-dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.6); }
-    .photo-dots i.on { background:#fff; box-shadow:0 0 0 1px var(--terra); }
     .cat-real-photo {
       width:100%; height:100%; object-fit:cover;
       position:absolute; inset:0; z-index:2;
-      transition: opacity 0.3s;
+      transition: opacity 0.3s, transform 0.5s;
     }
     .cat-photo-placeholder {
       position:absolute; inset:0;
@@ -385,6 +418,17 @@
 </nav>
 
 <div class="toast" id="toast"></div>
+<div class="lb" id="lightbox" onclick="if(event.target===this)closeLB()">
+  <div class="lb-box">
+    <button class="lb-close" onclick="closeLB()" aria-label="close">×</button>
+    <div class="lb-stage">
+      <div class="lb-track" id="lb-track" onscroll="lbUpdate()"></div>
+      <button class="lb-arrow lb-prev" onclick="lbGo(-1)" aria-label="prev">‹</button>
+      <button class="lb-arrow lb-next" onclick="lbGo(1)" aria-label="next">›</button>
+    </div>
+    <div class="lb-bar"><span class="lb-title" id="lb-title"></span><span class="lb-count" id="lb-count"></span></div>
+  </div>
+</div>
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">🐾</button>
 
 <!-- Hero -->
@@ -631,7 +675,7 @@ const RULES = [
 
 const CATS = [
   {
-    id:'diandian', pinyin:'Diǎndiǎn', emoji:'🌸',
+    id:'diandian', photos:['點點-封面.jpg'], pinyin:'Diǎndiǎn', emoji:'🌸',
     gender:'female', type:'friendly', angel:true, airtag:false,
     zh:{
       hanzi:'點點', date:'到職 2022/10/09', extraTag:'天使', feature:'最美白底花貓',
@@ -663,7 +707,7 @@ const CATS = [
     },
   },
   {
-    id:'naijing', photos:['naijing.jpg','奶精-01.jpg'], pinyin:'Nǎijīng', emoji:'🤍',
+    id:'naijing', photos:['奶精-封面.jpg','奶精-01.jpg'], pinyin:'Nǎijīng', emoji:'🤍',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'奶精', date:'到職 2023/03/06', extraTag:'', feature:'背後有一戳白毛',
@@ -695,7 +739,7 @@ const CATS = [
     },
   },
   {
-    id:'erhao', photos:['erhao.jpg','二號-01.jpg'], pinyin:'Èr Hào', emoji:'💧',
+    id:'erhao', photos:['二號-封面.jpg','二號-01.jpg'], pinyin:'Èr Hào', emoji:'💧',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'二號', date:'到職 2023/03/06', extraTag:'', feature:'尾巴末端有個白點點',
@@ -727,7 +771,7 @@ const CATS = [
     },
   },
   {
-    id:'huahua', photos:['huahua.jpg','花花-01.jpg'], pinyin:'Huāhuā', emoji:'🌺',
+    id:'huahua', photos:['花花-封面.jpg','花花-01.jpg'], pinyin:'Huāhuā', emoji:'🌺',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'花花', date:'到職 2023/03/06', extraTag:'', feature:'臉上有個三八痣',
@@ -759,7 +803,7 @@ const CATS = [
     },
   },
   {
-    id:'wangwang', pinyin:'Wāngwāng', emoji:'🟠',
+    id:'wangwang', photos:['汪汪-封面.jpg'], pinyin:'Wāngwāng', emoji:'🟠',
     gender:'male', type:'friendly', angel:false, airtag:true,
     zh:{
       hanzi:'汪汪', date:'生日 2017/05', extraTag:'', feature:'獨眼橘貓（有 AirTag）',
@@ -791,7 +835,7 @@ const CATS = [
     },
   },
   {
-    id:'tuochuang', photos:['tuochuang.jpg','脫窗-01.jpg'], pinyin:'Tuōchuāng', emoji:'👀',
+    id:'tuochuang', photos:['脫窗-封面.jpg','脫窗-01.jpg'], pinyin:'Tuōchuāng', emoji:'👀',
     gender:'female', type:'caution', angel:false, airtag:false,
     zh:{
       hanzi:'脫窗', date:'生日 2018/04', extraTag:'', feature:'鬥雞眼白底虎斑',
@@ -823,7 +867,7 @@ const CATS = [
     },
   },
   {
-    id:'liangpie', photos:['liangpie.jpg','兩撇-01.jpg'], pinyin:'Liǎngpiě', emoji:'🥛',
+    id:'liangpie', photos:['兩撇-封面.jpg','兩撇-01.jpg'], pinyin:'Liǎngpiě', emoji:'🥛',
     gender:'male', type:'caution', angel:false, airtag:true,
     zh:{
       hanzi:'兩撇', date:'到職 2024/05/16', extraTag:'', feature:'小鬍子、黑尾巴白貓',
@@ -855,7 +899,7 @@ const CATS = [
     },
   },
   {
-    id:'cyber', photos:['cyber.jpg','Cyber-01.jpg'], pinyin:'Cyber', emoji:'🤍',
+    id:'cyber', photos:['Cyber-封面.jpg','Cyber-01.jpg'], pinyin:'Cyber', emoji:'🤍',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'Cyber', date:'到職 2025/02/17', extraTag:'', feature:'白色緬因貓（大毛球！）',
@@ -887,7 +931,7 @@ const CATS = [
     },
   },
   {
-    id:'shaosheng', photos:['shaosheng.jpg','燒聲-01.jpg'], pinyin:'Shāoshēng', emoji:'🐯',
+    id:'shaosheng', photos:['燒聲-封面.jpg','燒聲-01.jpg'], pinyin:'Shāoshēng', emoji:'🐯',
     gender:'male', type:'caution', angel:false, airtag:true,
     zh:{
       hanzi:'燒聲', date:'到職 2024/03/03', extraTag:'', feature:'虎斑貓（有 AirTag）',
@@ -919,7 +963,7 @@ const CATS = [
     },
   },
   {
-    id:'mantou', photos:['mantou.jpg','饅頭-01.jpg','饅頭-02.jpg'], pinyin:'Mántou', emoji:'🍞',
+    id:'mantou', photos:['饅頭-封面.jpg','饅頭-01.jpg','饅頭-02.jpg'], pinyin:'Mántou', emoji:'🍞',
     gender:'female', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'饅頭', date:'到職 2025/07/11', extraTag:'', feature:'捲耳美短（大頭的媽媽）',
@@ -951,7 +995,7 @@ const CATS = [
     },
   },
   {
-    id:'datou', pinyin:'Dàtóu', emoji:'🍙',
+    id:'datou', photos:['大頭-封面.jpg'], pinyin:'Dàtóu', emoji:'🍙',
     gender:'male', type:'friendly', angel:false, airtag:false,
     zh:{
       hanzi:'大頭', date:'生日 2025/09/10', extraTag:'', feature:'捲耳美短、腿超短（饅頭的兒子）',
@@ -1109,16 +1153,15 @@ function renderCats() {
     const angelBadge = isAngel ? `<span class="angel-badge">${u.angel_badge}</span>` : '';
     const hanziSpan = t.hanzi ? `<span class="cat-hanzi">${t.hanzi}</span>` : '';
     const traits = t.traits.map(tr => `<span class="trait-chip">${tr}</span>`).join('');
-    const photos = (cat.photos && cat.photos.length) ? cat.photos : [cat.id + '.jpg'];
-    const photoHtml = photos.map((f, i) => `<img src="./${encodeURI(f)}" alt="${cat.pinyin} ${i+1}" loading="lazy">`).join('');
-    const dots = photos.length > 1 ? `<div class="photo-dots">${photos.map((_, i) => `<i${i===0?' class="on"':''}></i>`).join('')}</div>` : '';
+    const photos = catPhotos(cat);
+    const badge = photos.length > 1 ? `<span class="photo-count">${photos.length}</span>` : '';
     return `
     <div class="cat-card${isAngel?' angel-card':''} fade-in" data-gender="${cat.gender}" data-type="${cat.type}" data-id="${cat.id}" onclick="toggleCard(this)">
       ${angelBadge}
-      <div class="cat-photo-wrap">
+      <div class="cat-photo-wrap" onclick="event.stopPropagation();openLB('${cat.id}')">
         <div class="cat-photo-placeholder">${cat.emoji}</div>
-        <div class="cat-photos" onscroll="updateDots(this)">${photoHtml}</div>
-        ${dots}
+        <img class="cat-real-photo" src="./${encodeURI(photos[0])}" alt="${cat.pinyin}" loading="lazy">
+        ${badge}
       </div>
       <div class="cat-body">
         <div class="cat-name-row">
@@ -1179,12 +1222,48 @@ function spawnHeart(el) {
   }
 }
 
-function updateDots(el) {
-  const dots = el.parentElement.querySelectorAll('.photo-dots i');
-  if (!dots.length) return;
-  const idx = Math.round(el.scrollLeft / el.clientWidth);
-  dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+const catPhotos = cat => (cat.photos && cat.photos.length) ? cat.photos : [cat.id + '.jpg'];
+
+function openLB(id) {
+  const cat = CATS.find(c => c.id === id);
+  if (!cat) return;
+  const photos = catPhotos(cat);
+  const track = document.getElementById('lb-track');
+  track.innerHTML = photos.map((f, i) =>
+    `<div class="lb-slide"><img src="./${encodeURI(f)}" alt="${cat.pinyin} ${i+1}"></div>`).join('');
+  const hanzi = cat[currentLang].hanzi;
+  document.getElementById('lb-title').textContent = cat.pinyin + (hanzi ? '  ' + hanzi : '');
+  const lb = document.getElementById('lightbox');
+  lb.classList.toggle('single', photos.length < 2);
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  track.scrollLeft = 0;
+  lbUpdate();
 }
+
+function closeLB() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbGo(dir) {
+  const t = document.getElementById('lb-track');
+  t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+}
+
+function lbUpdate() {
+  const t = document.getElementById('lb-track');
+  const n = t.children.length;
+  const idx = Math.min(n - 1, Math.round(t.scrollLeft / (t.clientWidth || 1)));
+  document.getElementById('lb-count').textContent = n ? (idx + 1) + ' / ' + n : '';
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  else if (e.key === 'ArrowLeft') lbGo(-1);
+  else if (e.key === 'ArrowRight') lbGo(1);
+});
 
 function carMove(dir) {
   const g = document.getElementById('cats-grid');
