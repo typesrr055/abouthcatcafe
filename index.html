@@ -71,15 +71,27 @@
     .nav-center a:hover { background:var(--blush); color:var(--espresso); }
 
     /* Language selector */
-    .lang-selector { display:flex; gap:0.3rem; flex-shrink:0; }
-    .lang-btn {
-      border: 1.5px solid var(--blush); background: transparent;
-      color: var(--mocha); border-radius: 20px; padding: 0.22rem 0.65rem;
-      font-size: 0.76rem; cursor: pointer; transition: all 0.2s; font-family: inherit;
-      white-space: nowrap;
+    .lang-dd { position:relative; flex-shrink:0; }
+    .lang-trigger {
+      display:flex; align-items:center; gap:0.45rem; cursor:pointer; font-family:inherit;
+      border:1.5px solid var(--blush); background:#fff; color:var(--mocha);
+      border-radius:10px; padding:0.32rem 0.7rem; font-size:0.8rem; white-space:nowrap; transition:border-color 0.2s, background 0.2s;
     }
-    .lang-btn:hover { background: var(--warm); }
-    .lang-btn.active { background: var(--caramel); border-color: var(--caramel); color: #fff; }
+    .lang-trigger:hover, .lang-dd.open .lang-trigger { border-color:var(--caramel); background:var(--warm); }
+    .lang-label { color:var(--caramel); font-size:0.76rem; }
+    .lang-code { display:inline-block; background:var(--caramel); color:#fff; border-radius:4px; font-size:0.62rem; font-weight:700; padding:0.05rem 0.3rem; margin-right:0.35rem; letter-spacing:0.02em; }
+    .lang-cur { font-weight:600; }
+    .lang-caret { font-size:0.7rem; transition:transform 0.2s; }
+    .lang-dd.open .lang-caret { transform:rotate(180deg); }
+    .lang-menu {
+      position:absolute; right:0; top:calc(100% + 6px); min-width:100%; list-style:none; margin:0; padding:0.3rem;
+      background:#fff; border:1.5px solid var(--blush); border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.12);
+      display:none; z-index:300;
+    }
+    .lang-dd.open .lang-menu { display:block; }
+    .lang-menu li { padding:0.45rem 0.7rem; border-radius:8px; cursor:pointer; font-size:0.84rem; color:var(--espresso); white-space:nowrap; display:flex; align-items:center; }
+    .lang-menu li:hover { background:var(--warm); }
+    .lang-menu li.selected { background:var(--blush); font-weight:600; }
 
  /* ─── Hero ─── */
     .hero {
@@ -390,7 +402,8 @@
     @media (max-width:700px) {
       nav { padding:0.6rem 1rem; flex-wrap:wrap; gap:0.5rem; }
       .nav-center { display:none; }
-      .lang-btn { font-size:0.72rem; padding:0.18rem 0.5rem; }
+      .lang-trigger { font-size:0.74rem; padding:0.28rem 0.55rem; }
+      .lang-label { display:none; }
       .rules-grid { grid-template-columns:1fr; }
       .important-banner { flex-direction:column; text-align:center; }
     }
@@ -414,11 +427,18 @@
   <li><a href="#menu" data-key="nav_menu">菜單</a></li>
   <li><a href="#cats" data-key="nav_cats">認識貓咪</a></li>
 </ul>
-  <div class="lang-selector">
-    <button class="lang-btn active" onclick="switchLang('zh')">🇹🇼中文</button>
-    <button class="lang-btn"        onclick="switchLang('en')">EN</button>
-    <button class="lang-btn"        onclick="switchLang('ko')">한국어</button>
-    <button class="lang-btn"        onclick="switchLang('ja')">日本語</button>
+  <div class="lang-dd" id="lang-dd">
+    <button class="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangMenu(event)">
+      <span class="lang-label">語言 Language:</span>
+      <span class="lang-cur" id="lang-cur"><span class="lang-code">TW</span>中文</span>
+      <span class="lang-caret">▾</span>
+    </button>
+    <ul class="lang-menu" role="listbox">
+      <li role="option" data-lang="zh" onclick="switchLang('zh')"><span class="lang-code">TW</span>中文</li>
+      <li role="option" data-lang="en" onclick="switchLang('en')"><span class="lang-code">EN</span>English</li>
+      <li role="option" data-lang="ko" onclick="switchLang('ko')"><span class="lang-code">KR</span>한국어</li>
+      <li role="option" data-lang="ja" onclick="switchLang('ja')"><span class="lang-code">JP</span>日本語</li>
+    </ul>
   </div>
 </nav>
 
@@ -1146,16 +1166,33 @@ function renderMenu() {
     `<div class="menu-foot">${u.menu_note}<br>${u.menu_foot}</div>`;
 }
 
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  const dd = document.getElementById('lang-dd');
+  const open = dd.classList.toggle('open');
+  dd.querySelector('.lang-trigger').setAttribute('aria-expanded', open);
+}
+function closeLangMenu() {
+  const dd = document.getElementById('lang-dd');
+  if (!dd) return;
+  dd.classList.remove('open');
+  dd.querySelector('.lang-trigger').setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => { if (!e.target.closest('#lang-dd')) closeLangMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLangMenu(); });
+
 function switchLang(lang) {
   currentLang = lang;
   // Font
   document.body.className = lang === 'zh' ? '' : `lang-${lang}`;
-  // Nav buttons
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.includes(
-      {zh:'中文',en:'EN',ko:'한국어',ja:'日本語'}[lang]
-    ));
+  // Language dropdown
+  document.querySelectorAll('.lang-menu li').forEach(li => {
+    const on = li.dataset.lang === lang;
+    li.classList.toggle('selected', on);
+    li.setAttribute('aria-selected', on);
+    if (on) document.getElementById('lang-cur').innerHTML = li.innerHTML;
   });
+  closeLangMenu();
   const u = UI[lang];
   // Nav links
   document.querySelectorAll('[data-key]').forEach(el => {
