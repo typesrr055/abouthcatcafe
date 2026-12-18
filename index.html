@@ -232,7 +232,19 @@
     @media (max-width:700px) { .lb-arrow { display:none; } }
 
     /* ─── Menu ─── */
-    #menu { padding: 5rem 2rem; background: #fff; }
+    #menu { padding: 4rem 2rem 3.5rem; background: #fff; }
+    .menu-compact { max-width:460px; margin:0 auto; background:var(--cream,#FFF8F0); border:1.5px solid var(--blush); border-radius:18px; padding:1.1rem 1.3rem; text-align:center; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+    .menu-compact:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+    .menu-compact .mc-cats { display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem; margin-bottom:0.9rem; }
+    .menu-compact .mc-cats span { font-size:0.78rem; color:var(--mocha); background:#fff; border:1px solid var(--blush); border-radius:999px; padding:0.15rem 0.7rem; }
+    .menu-compact .mc-btn { display:inline-block; font-size:0.9rem; font-weight:600; color:#fff; background:var(--terra); border:0; border-radius:999px; padding:0.5rem 1.4rem; cursor:pointer; font-family:inherit; }
+    #menu-modal { position:fixed; inset:0; z-index:1200; background:rgba(30,24,20,.55); display:none; align-items:center; justify-content:center; padding:1.2rem; }
+    #menu-modal.open { display:flex; }
+    .menu-panel { position:relative; background:#fff; border-radius:20px; width:min(1000px,100%); max-height:88vh; overflow-y:auto; padding:2.4rem 2.2rem 1.6rem; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+    .menu-close { position:sticky; top:0; float:right; margin:-1.4rem -1rem 0 0; width:38px; height:38px; border-radius:50%; border:0; background:var(--blush); color:var(--espresso); font-size:1.3rem; cursor:pointer; z-index:2; }
+    .menu-panel h2.menu-modal-title { color:var(--mocha); font-size:1.5rem; text-align:center; margin-bottom:1.4rem; }
+    body.menu-open { overflow:hidden; }
+    @media (max-width:700px){ .menu-panel{ padding:2rem 1.2rem 1.2rem; } #menu { padding:3rem 1.2rem 2.5rem; } }
     .menu-soon {
       max-width:520px; margin:0 auto; text-align:center; padding:2.5rem 1.5rem;
       background:var(--warm); border:2px dashed var(--blush); border-radius:24px;
@@ -496,8 +508,15 @@
     <p id="menu-sub">店內飲品與點心</p>
     <div class="divider">☕</div>
   </div>
-  <div id="menu-list"></div>
+  <div class="menu-compact" id="menu-compact" onclick="openMenu()"></div>
 </section>
+<div id="menu-modal" onclick="if(event.target===this)closeMenu()">
+  <div class="menu-panel" role="dialog" aria-modal="true">
+    <button class="menu-close" onclick="closeMenu()" aria-label="Close">×</button>
+    <h2 class="menu-modal-title" id="menu-modal-title"></h2>
+    <div id="menu-list"></div>
+  </div>
+</div>
 
 <!-- Cats -->
 <section id="cats">
@@ -529,7 +548,7 @@
 const UI = {
   zh: {
     nav_rules:'店規', nav_cats:'認識貓咪',
-    nav_menu:'菜單', menu_title:'🍰 菜單', menu_sub:'店內飲品與點心', menu_soon:'菜單準備中，敬請期待 ☕', menu_hot:'熱', menu_ice:'冰', menu_note:'價格單位為新台幣 NT$', menu_foot:'內用每人低消為一杯飲品　外帶品項可享 20 元折扣　用餐時間為 90 分鐘',
+    nav_menu:'菜單', menu_title:'🍰 菜單', menu_sub:'店內飲品與點心', menu_soon:'菜單準備中，敬請期待 ☕', menu_open:'查看完整菜單',menu_hot:'熱', menu_ice:'冰', menu_note:'價格單位為新台幣 NT$', menu_foot:'內用每人低消為一杯飲品　外帶品項可享 20 元折扣　用餐時間為 90 分鐘',
     hero_title:'歡迎光臨 About H',
     hero_sub:'在這裡您將與我們的毛孩們共度美好時光。\n麻煩先閱讀本手冊，讓大家都能開心相處！',
     hero_badge:'🐾 請先閱讀本手冊，謝謝您的配合 🐾',
@@ -556,7 +575,7 @@ const UI = {
   },
   en: {
     nav_rules:'House Rules', nav_cats:'Meet the Cats',
-    nav_menu:'Menu', menu_title:'🍰 Menu', menu_sub:'Drinks & treats at our café', menu_soon:'Our menu is coming soon ☕', menu_hot:'Hot', menu_ice:'Iced', menu_note:'Prices in NT$', menu_foot:'Dine-in minimum: one drink per person · NT$20 off takeout · 90-minute mealtime',
+    nav_menu:'Menu', menu_title:'🍰 Menu', menu_sub:'Drinks & treats at our café', menu_soon:'Our menu is coming soon ☕', menu_open:'View full menu',menu_hot:'Hot', menu_ice:'Iced', menu_note:'Prices in NT$', menu_foot:'Dine-in minimum: one drink per person · NT$20 off takeout · 90-minute mealtime',
     hero_title:'Welcome to About H',
     hero_sub:'Come spend a cozy moment with our furry friends.\nPlease read through this guide so everyone can have a great time!',
     hero_badge:'🐾 Please read our guide before you start — thank you! 🐾',
@@ -583,7 +602,7 @@ const UI = {
   },
   ko: {
     nav_rules:'입장 안내', nav_cats:'고양이 소개',
-    nav_menu:'메뉴', menu_title:'🍰 메뉴', menu_sub:'카페 음료와 디저트', menu_soon:'메뉴를 준비 중입니다 ☕', menu_hot:'HOT', menu_ice:'ICE', menu_note:'가격 단위: NT$', menu_foot:'매장 이용 시 1인 1음료 주문　포장 시 NT$20 할인　이용 시간 90분',
+    nav_menu:'메뉴', menu_title:'🍰 메뉴', menu_sub:'카페 음료와 디저트', menu_soon:'메뉴를 준비 중입니다 ☕', menu_open:'전체 메뉴 보기',menu_hot:'HOT', menu_ice:'ICE', menu_note:'가격 단위: NT$', menu_foot:'매장 이용 시 1인 1음료 주문　포장 시 NT$20 할인　이용 시간 90분',
     hero_title:'About H에 오신 것을 환영합니다',
     hero_sub:'소중한 고양이 친구들과 따뜻한 시간을 보내세요.\n모두가 즐거운 시간을 위해 안내문을 먼저 읽어주세요!',
     hero_badge:'🐾 입장 전 안내문을 읽어주세요, 감사합니다 🐾',
@@ -610,7 +629,7 @@ const UI = {
   },
   ja: {
     nav_rules:'ご入店案内', nav_cats:'猫たちの紹介',
-    nav_menu:'メニュー', menu_title:'🍰 メニュー', menu_sub:'ドリンクとスイーツ', menu_soon:'メニューは準備中です ☕', menu_hot:'ホット', menu_ice:'アイス', menu_note:'価格は台湾ドル（NT$）', menu_foot:'店内ご利用は1人1ドリンク以上　テイクアウトはNT$20引き　ご利用時間は90分',
+    nav_menu:'メニュー', menu_title:'🍰 メニュー', menu_sub:'ドリンクとスイーツ', menu_soon:'メニューは準備中です ☕', menu_open:'メニューを見る',menu_hot:'ホット', menu_ice:'アイス', menu_note:'価格は台湾ドル（NT$）', menu_foot:'店内ご利用は1人1ドリンク以上　テイクアウトはNT$20引き　ご利用時間は90分',
     hero_title:'About H へようこそ',
     hero_sub:'かわいい猫たちとのひとときをお楽しみください。\nお入店前に、ぜひこちらの案内をお読みください！',
     hero_badge:'🐾 ご入店前に案内をお読みください、よろしくお願いいたします 🐾',
@@ -1142,10 +1161,19 @@ const MENU = (() => {
 })();
 
 
+function openMenu(){ document.getElementById('menu-modal').classList.add('open'); document.body.classList.add('menu-open'); }
+function closeMenu(){ const m=document.getElementById('menu-modal'); if(m){ m.classList.remove('open'); document.body.classList.remove('menu-open'); } }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
 function renderMenu() {
   const box = document.getElementById('menu-list');
   if (!box) return;
   const u = UI[currentLang];
+  const mt = document.getElementById('menu-modal-title'); if (mt) mt.textContent = u.menu_title;
+  const mc = document.getElementById('menu-compact');
+  if (mc) mc.innerHTML = MENU.length
+    ? `<div class="mc-cats">${MENU.map(c => `<span>${((c.cat && (c.cat[currentLang] || c.cat.zh)) || '')}</span>`).join('')}</div><button class="mc-btn" type="button">${u.menu_open} →</button>`
+    : `${u.menu_soon}`;
   if (!MENU.length) {
     box.innerHTML = `<div class="menu-soon"><span class="big">🍰</span>${u.menu_soon}</div>`;
     return;
